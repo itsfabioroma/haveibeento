@@ -1,106 +1,73 @@
-# Next.js SaaS Starter Kit
+# Have I Been To
 
-A modern SaaS starter kit built with Next.js, featuring authentication, payments, and email functionality.
+Interactive 3D globe app to track and visualize countries you've visited.
+
+Built with Next.js 15, react-globe.gl, Supabase, Stripe, and Next-Auth.
 
 ## Features
 
-- 🔐 Authentication with Google OAuth
-- 💳 Stripe Integration for Payments
-- 📧 Email Support
-- 🗃️ Supabase Database
-- 📊 Google Analytics Integration
-
-## Environment Setup
-
-1. Clone the repository
-2. Install dependencies:
-```bash
-pnpm install
-```
-
-3.  cp  .env.example  to .env.local ,
-    set up your environment variables in .env.local
-
-### Required Environment Variables
-
-#### Supabase Configuration
-```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
-SUPABASE_SECRET_KEY=your_secret_key
-```
-
-#### Stripe Configuration
-```env
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_publishable_key
-STRIPE_SECRET_KEY=your_secret_key
-STRIPE_WEBHOOK_SECRET=your_webhook_secret
-```
-
-#### Email Configuration
-```env
-EMAIL_SERVER_USER=your_email
-EMAIL_SERVER_PASSWORD=your_password
-EMAIL_SERVER_HOST=smtp.gmail.com
-EMAIL_SERVER_PORT=465
-EMAIL_FROM=your_from_email
-```
-
-#### Authentication
-```env
-AUTH_GOOGLE_ID=your_google_client_id
-AUTH_GOOGLE_SECRET=your_google_secret
-AUTH_SECRET=your_auth_secret
-```
+- Interactive 3D globe — click countries to mark as visited
+- Google OAuth + magic link authentication
+- Subscription plans via Stripe
+- Per-user data with Supabase Row Level Security
+- Email notifications via Nodemailer
 
 ## Getting Started
 
-1. Set up all environment variables as described above
-2. Run the development server:
 ```bash
+# install
+pnpm install
+
+# copy env and fill in values
+cp .env.example .env.local
+
+# run dev server
 pnpm dev
 ```
 
-3. Open [http://localhost:3000](http://localhost:3000) in your browser
+Open [http://localhost:3000](http://localhost:3000).
 
-## Project Configuration
+## Environment Variables
 
-The project configuration is managed in `config.ts`. Here's a detailed breakdown of each configuration field:
+See `.env.example` for all required variables:
 
-### Metadata Configuration
-```typescript
-metadata: {
-    title: String          // Website title for SEO and browser tab
-    description: String    // Site description for SEO and social sharing
-    keywords: String[]     // Keywords for SEO optimization
-}
+- **Supabase** — `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SECRET_KEY`
+- **Stripe** — `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`
+- **Auth** — `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `AUTH_SECRET`
+- **Email** — `EMAIL_SERVER_HOST`, `EMAIL_SERVER_PORT`, `EMAIL_SERVER_USER`, `EMAIL_SERVER_PASSWORD`, `EMAIL_FROM`
+
+## Scripts
+
+```bash
+pnpm dev              # dev server (Turbopack)
+pnpm build            # production build
+pnpm lint             # ESLint
+pnpm lint:ts          # type check
+pnpm email            # email dev server
+pnpm stripe:listen    # local Stripe webhooks
 ```
 
-### Stripe Plan Configuration
-Each plan (free, basic, pro) contains:
-```typescript
-stripe: {
-    [planName]: {
-        priceId: String      // Stripe price ID for the subscription
-        productId: String    // Stripe product ID
-        name: String         // Display name of the plan
-        description: String  // Plan description shown to users
-    }
-}
+## Project Structure
+
+```
+app/                  # Next.js App Router
+  app/                # protected area (globe, dashboard)
+  api/                # API routes (auth, countries, webhooks)
+components/           # React components
+  app/                # app-specific (InteractiveGlobe)
+  email/              # email templates
+lib/                  # auth, email utilities
+utils/                # Supabase clients, Stripe helpers
+types/                # TypeScript definitions
+supabase/             # database schema SQL files
 ```
 
-Current available plans:
-- Free Plan: Basic access with limited features
-- Basic Plan (price_1QrDN5LftJls1Qmt6yKw9Jc1): Standard features
-- Pro Plan (price_1QuociLftJls1QmtLkO3yTap): Full access to all features
+## Tech Stack
 
-### Analytics and Integration
-```typescript
-googleAnalyticsId: String    // Google Analytics tracking ID (from environment variables)
-openPanelClientId: String    // Open Panel integration client ID
-emailProvider: String        // Email service provider (currently "nodemailer")
-```
-
-## Support
-
-For any questions or issues, please open an issue in the repository.
+- **Framework** — Next.js 15 (App Router, Turbopack)
+- **Globe** — react-globe.gl + Three.js
+- **Auth** — Next-Auth v5 (Google OAuth, magic links)
+- **Database** — Supabase (PostgreSQL + RLS)
+- **Payments** — Stripe (subscriptions)
+- **Styling** — Tailwind CSS
+- **Email** — React Email + Nodemailer
